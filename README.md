@@ -31,11 +31,12 @@ Close Minecraft and place `multi-box-0.5.3-mc26.3.jar` in your profile's `mods` 
 
 ## Usage
 
-### Creating a grid
-
-Open the Axiom editor and go to **Box Select → Type → Multi Box**.
-
-Set **Box Size** to fit one build and **Spacing** to the gap between builds. Both fields use **X, Z, Y** order, with height last. Drag over the area and check that each outline surrounds one build.
+<p align="center">
+  <a href="https://youtu.be/jKn_yiqkJSM">
+    <img src="https://i.ytimg.com/vi/jKn_yiqkJSM/hqdefault.jpg" width="480" alt="Multi Box Selection tutorial"><br>
+    Watch the tutorial on YouTube
+  </a>
+</p>
 
 ### Exporting blueprints
 
