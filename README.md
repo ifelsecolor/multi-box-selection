@@ -1,6 +1,6 @@
 <h1 align="center">Multi Box Selection</h1>
 <p align="center">An unofficial addon for <a href="https://modrinth.com/mod/axiom">Axiom</a></p>
-<p align="center"><code>Minecraft 1.21–1.21.11 &amp; 26.1–26.4.1</code> · <code>Fabric</code> · <code>Client-side</code> · <code>v0.6.0-beta.1</code></p>
+<p align="center"><code>Minecraft 1.21–1.21.11 &amp; 26.1–26.4.1</code> · <code>Fabric</code> · <code>Client-side</code> · <code>v0.6.0</code></p>
 
 ---
 
@@ -29,9 +29,9 @@ Multi Box Selection adds a new mode to Axiom's Box Select tool. I built it to ex
 | [Axiom](https://modrinth.com/mod/axiom) | 6.2.1 only |
 | Java | 21+ for 1.21.x, 25+ for 26.x |
 
-Close Minecraft, remove any previous Multi Box Selection JAR and place `multi-box-0.6.0-beta.1.jar` in your profile's `mods` folder. Use the same addon JAR on every supported version. Axiom and Fabric API must match your Minecraft version.
+Close Minecraft, remove any previous Multi Box Selection JAR and place `multi-box-0.6.0.jar` in your profile's `mods` folder. Use the same addon JAR on every supported version. Axiom and Fabric API must match your Minecraft version.
 
-This beta passed headless Fabric tests on all 19 releases listed in `resources/fabric.mod.json` using Java 25 and Loader 0.20.1. The tests check Mixin injection, selection storage and blueprint header round-tripping, not rendering or full in-game exports.
+This release passed headless Fabric tests on all 19 releases listed in `resources/fabric.mod.json` using Java 25 and Loader 0.20.1. The tests check Mixin injection, selection storage and blueprint header round-tripping, not rendering or full in-game exports.
 
 ## Usage
 
