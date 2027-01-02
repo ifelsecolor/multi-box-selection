@@ -3,6 +3,7 @@ package multibox;
 import java.lang.ref.WeakReference;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import com.moulberry.axiom.clipboard.*;
 import com.moulberry.axiom.mask.MaskContext;
 import com.moulberry.axiom.mask.MaskElement;
@@ -98,7 +99,8 @@ public record Transfer(Grid grid, BlockPos offset, MaskElement exportMask) {
         }
         pending = true;
         try {
-            read(grid,start,mask,true,true).whenComplete((result,error) -> Minecraft.getInstance().schedule(() -> {
+            var nextTask = CompletableFuture.delayedExecutor(0, TimeUnit.MILLISECONDS, Minecraft.getInstance());
+            read(grid,start,mask,true,true).whenCompleteAsync((result,error) -> {
                 pending = false;
                 if (!valid(grid)) return;
                 if (error != null) {
@@ -112,7 +114,7 @@ public record Transfer(Grid grid, BlockPos offset, MaskElement exportMask) {
                 }
                 copies.put(result.chunkedBlockRegion(),new Transfer(grid,result.realOffset(),mask));
                 BlueprintCreateWindow.open(result.chunkedBlockRegion(),result.blockEntities(),new ArrayList<>(),true);
-            }));
+            },nextTask);
         } catch (RuntimeException failure) {
             pending = false;
             ChatUtils.error("Multi Box: "+failure.getMessage());

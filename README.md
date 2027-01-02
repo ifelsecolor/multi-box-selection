@@ -1,6 +1,6 @@
 <h1 align="center">Multi Box Selection</h1>
 <p align="center">An unofficial addon for <a href="https://modrinth.com/mod/axiom">Axiom</a></p>
-<p align="center"><code>Minecraft 26.3</code> · <code>Fabric</code> · <code>Client-side</code> · <code>v0.5.3</code></p>
+<p align="center"><code>Minecraft 1.21–1.21.11 &amp; 26.1–26.4.1</code> · <code>Fabric</code> · <code>Client-side</code> · <code>v0.6.0-beta.1</code></p>
 
 ---
 
@@ -23,11 +23,15 @@ Multi Box Selection adds a new mode to Axiom's Box Select tool. I built it to ex
 
 | Dependency | Version |
 | :--- | :--- |
-| Minecraft Java Edition | 26.3 |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | 26.3 compatible |
+| Minecraft Java Edition | 1.21–1.21.11 or 26.1–26.4.1 (released versions only) |
+| Fabric Loader | 0.20.1+ |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | Match your Minecraft version |
 | [Axiom](https://modrinth.com/mod/axiom) | 6.2.1 only |
+| Java | 21+ for 1.21.x, 25+ for 26.x |
 
-Close Minecraft and place `multi-box-0.5.3-mc26.3.jar` in your profile's `mods` folder alongside Axiom and Fabric API. Launch the game with Fabric.
+Close Minecraft, remove any previous Multi Box Selection JAR and place `multi-box-0.6.0-beta.1.jar` in your profile's `mods` folder. Use the same addon JAR on every supported version. Axiom and Fabric API must match your Minecraft version.
+
+This beta passed headless Fabric tests on all 19 releases listed in `resources/fabric.mod.json` using Java 25 and Loader 0.20.1. The tests check Mixin injection, selection storage and blueprint header round-tripping, not rendering or full in-game exports.
 
 ## Usage
 
@@ -37,6 +41,12 @@ Close Minecraft and place `multi-box-0.5.3-mc26.3.jar` in your profile's `mods` 
     Watch the tutorial on YouTube
   </a>
 </p>
+
+### Creating a grid
+
+Open the Axiom editor and go to **Box Select → Type → Multi Box**.
+
+Set **Box Size** to fit one build and **Spacing** to the gap between builds. Both fields use **X, Z, Y** order, with height last. Drag over the area and check that each outline surrounds one build.
 
 ### Exporting blueprints
 
@@ -58,6 +68,13 @@ Choose an empty folder and keep the editor open until the export finishes. If a 
 
 ---
 
+## Compatibility
+
+This version only works with **Axiom 6.2.1**. The addon disables itself if it detects a different version.
+
+> [!WARNING]
+> This release is experimental. Back up your world and try a small grid before exporting a large collection.
+
 ## Issues
 
 [Open an issue](https://github.com/ifelsecolor/multi-box-selection/issues) to report a bug or suggest a feature. For bugs, include your mod versions and the steps to reproduce the problem.
@@ -65,7 +82,9 @@ Choose an empty folder and keep the editor open until the export finishes. If a 
 <details>
 <summary>Building from source</summary>
 
-On Windows, install JDK 25 and PowerShell 7. Launch a Modrinth App profile named `Fabric 26.3` with Fabric Loader 0.20.1, Fabric API, and Axiom 6.2.1 at least once. Run `./build.ps1` from the project folder. The JAR will appear in `outputs/`.
+Install JDK 25 and PowerShell 7, then run `pwsh -File ./build.ps1` from the repository root. The first build downloads the dependencies listed in `tools/dependencies.lock`, checks their SHA-256 hashes and caches them under `work/deps`. No launcher profile is required. Only the addon classes and resources go into the JAR in `outputs/`.
+
+Edit `src/multibox` once. The build compiles against Minecraft 26.3 and generates a second set of classes for Fabric's 1.21.x intermediary names. `Gate` selects the Mixin set at startup. When adding Minecraft API calls, update `tools/Legacy.java` and check the signatures on both version families. Do not commit generated classes or dependency JARs.
 
 </details>
 

@@ -68,7 +68,7 @@ public final class Boxes {
     private Grid grid(BlockPos first, BlockPos last) {
         var level = Minecraft.getInstance().level;
         var vertical = Grid.Axis.aligned(first.getY(),last.getY(),size[2],gap[2],align[2][0]);
-        if (level!=null) vertical=vertical.fit(level.getMinY(),level.getMaxY());
+        if (level!=null) vertical=vertical.fit(level.getMinY(),level.getMinY()+level.getHeight()-1);
         return new Grid(Grid.Axis.aligned(first.getX(),last.getX(),size[0],gap[0],align[0][0]),
             vertical,
             Grid.Axis.aligned(first.getZ(),last.getZ(),size[1],gap[1],align[1][0]));
@@ -124,7 +124,7 @@ public final class Boxes {
         var level=Minecraft.getInstance().level;
         if (level==null) return;
         Grid plan=grid(first,last);
-        if (plan.up().origin()<level.getMinY() || (long)plan.up().start(plan.up().count()-1)+plan.up().cell()-1>level.getMaxY()) {
+        if (plan.up().origin()<level.getMinY() || (long)plan.up().start(plan.up().count()-1)+plan.up().cell()>level.getMinY()+level.getHeight()) {
             ChatUtils.warning("Multi Box: grid outside world height.");
             return;
         }
@@ -139,7 +139,7 @@ public final class Boxes {
         }
         var level = Minecraft.getInstance().level;
         if (level == null) return;
-        if (grid.up().origin()<level.getMinY() || grid.up().start(grid.up().count()-1)+grid.up().cell()-1>level.getMaxY()) {
+        if (grid.up().origin()<level.getMinY() || (long)grid.up().start(grid.up().count()-1)+grid.up().cell()>level.getMinY()+level.getHeight()) {
             ChatUtils.warning("Multi Box: outside world height. Change Align Y.");
             return;
         }

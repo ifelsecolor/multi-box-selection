@@ -2,6 +2,6 @@
   "required": true,
   "package": "multibox.mixin",
   "plugin": "multibox.Gate",
-  "client": ["BoxMixin", "CopyMixin", "SaveMixin", "BlueprintAccess", "OptionsMixin", "FrameMixin"],
+  "compatibilityLevel": "JAVA_21",
   "injectors": {"defaultRequire": 1}
 }
